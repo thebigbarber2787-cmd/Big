@@ -14,15 +14,16 @@ Profissional com mais de 10 anos de experiência em suporte a usuários, paramet
 
 ## Projetos
 
-### 🛡️ [Laboratório SOC com Wazuh SIEM](projetos/wazuh-soc-lab.md)
+### 🛡️ Laboratório SOC com Wazuh SIEM
 Laboratório de monitoramento de segurança com Wazuh: coleta de logs, geração e triagem de alertas, análise de eventos e documentação de incidentes simulados.
 *Em evolução durante o sprint de estudos de cibersegurança.*
 
-### 🐍 [Sistema de gestão em Python](projetos/sistema-gestao-python.md)
-Aplicação de gestão desenvolvida com Python, Flask e SQLite, com controle de acessos e rotinas operacionais.
+### 🐍 Sistema de gestão em Python — Barbearia do Luan
+Aplicação de gestão desenvolvida com Python, Flask e SQLite, com controle de acessos e rotinas operacionais. O código evoluiu como um laboratório de segurança etapa por etapa (validação de entrada, bloqueio de conta, mascaramento de dados, SQL seguro, CSRF, controle de acesso) até a integração com o Wazuh SIEM.
+[Código-fonte](projetos/barbearia-projeto/README.md)
 
-### 🤖 [Javis — assistente virtual](projetos/javis.md)
-Assistente virtual pessoal com automações para rotina e produtividade.
+### 🤖 Javis — assistente virtual
+Assistente virtual pessoal com automações para rotina e produtividade. O núcleo do assistente de voz em português está em [`jarvis.py`](projetos/barbearia-projeto/jarvis.py).
 
 ## Formação e certificações
 
