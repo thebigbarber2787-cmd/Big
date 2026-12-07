@@ -1,0 +1,18 @@
+<!--
+  Decoder para o log de acesso do app_web.py (Barbearia do Luan).
+
+  Formato da linha gerada em app_web.py:
+    {YYYY-MM-DD HH:MM:SS} - IP: {ip} - Metodo: {GET|POST} - path: {path}
+
+  Deploy: copiar para <WAZUH_HOME>/etc/decoders/local_decoder.xml no manager.
+-->
+
+<decoder name="barbearia-web">
+  <prematch>^(BARBEARIA - )?\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} - IP: </prematch>
+</decoder>
+
+<decoder name="barbearia-web-fields">
+  <parent>barbearia-web</parent>
+  <regex offset="after_prematch">^(\S+) - Metodo: (\S+) - path: (\S+)$</regex>
+  <order>srcip, protocol, url</order>
+</decoder>
