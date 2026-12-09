@@ -1,0 +1,26 @@
+#ca-raiz{font-family:Georgia,'Times New Roman',serif}
+#ca-botao{position:fixed;right:20px;bottom:20px;width:64px;height:64px;border-radius:50%;border:2px solid #c9a24b;background:#fff8ec;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9999}
+.ca-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e8c87a,#c9a24b);color:#fff;font-weight:bold;font-size:18px}
+.ca-avatar.grande{width:40px;height:40px}
+.ca-online{position:absolute;right:6px;bottom:6px;width:12px;height:12px;border-radius:50%;background:#3cb371;border:2px solid #fff}
+#ca-janela{position:fixed;right:20px;bottom:96px;width:min(380px,92vw);height:min(560px,78vh);background:#fffdf8;border:1px solid #e5d3a8;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;z-index:9999}
+#ca-janela[hidden]{display:none}
+#ca-janela header{display:flex;gap:10px;align-items:center;padding:12px;background:#fdf3dd;border-bottom:1px solid #e5d3a8}
+#ca-janela header small{display:block;color:#8a6d2f}
+#ca-fechar{margin-left:auto;background:none;border:none;font-size:22px;cursor:pointer}
+#ca-mensagens{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ca-msg{max-width:82%;padding:9px 12px;border-radius:14px;line-height:1.35;font-size:14px}
+.ca-msg.ca{background:#f6ead2;align-self:flex-start;border-bottom-left-radius:4px}
+.ca-msg.cliente{background:#c9a24b;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ca-msg.digitando{color:#8a6d2f;font-style:italic}
+.ca-cartao{display:flex;gap:10px;background:#fff;border:1px solid #e5d3a8;border-radius:12px;padding:8px;align-self:flex-start;max-width:92%}
+.ca-cartao img{width:64px;height:84px;object-fit:cover;border-radius:8px}
+.ca-cartao p{margin:2px 0;font-size:13px}
+.ca-sim{background:#3cb371;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px}
+.ca-cartao button{background:#c9a24b;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;margin-top:4px}
+#ca-rapidos{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-top:1px solid #f0e2c0}
+#ca-rapidos button{background:#fff;border:1px solid #c9a24b;color:#8a6d2f;border-radius:14px;padding:5px 10px;cursor:pointer;font-size:12px}
+#ca-form{display:flex;gap:6px;align-items:center;padding:10px;border-top:1px solid #e5d3a8}
+#ca-texto{flex:1;padding:9px;border:1px solid #e5d3a8;border-radius:10px}
+#ca-form button{background:#c9a24b;color:#fff;border:none;border-radius:10px;padding:9px 12px;cursor:pointer}
+.ca-foto{cursor:pointer;font-size:18px}

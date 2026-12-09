@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+Pillow
+numpy
+# torch e torchvision PRECISAM ser instalados juntos, na mesma versão,
+# senão o open_clip quebra na importação ("operator torchvision::nms
+# does not exist"). No Windows/CPU:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+open-clip-torch

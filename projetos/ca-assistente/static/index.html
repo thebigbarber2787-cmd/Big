@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carina Mendes Trajes — página de teste da Ca</title>
+<style>
+  body{font-family:Georgia,serif;background:#fffaf0;color:#4a3a14;margin:0}
+  header{background:#fdf3dd;padding:28px 20px;text-align:center;border-bottom:2px solid #c9a24b}
+  h1{margin:0;font-size:30px;color:#8a6d2f}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:20px;max-width:1100px;margin:auto}
+  .peca{background:#fff;border:1px solid #e5d3a8;border-radius:14px;overflow:hidden}
+  .peca img{width:100%;height:230px;object-fit:cover}
+  .peca div{padding:10px}
+  .peca p{margin:3px 0;font-size:14px}
+  .aviso{text-align:center;color:#8a6d2f;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Carina Mendes Trajes</h1>
+  <p>Aluguel de trajes de festa · Criciúma/SC</p>
+  <p class="aviso">Página de teste local — clique na Ca no canto inferior direito e converse com ela.</p>
+</header>
+<main class="grade" id="grade"></main>
+<script>
+  fetch('/api/catalogo').then(r => r.json()).then(d => {
+    document.getElementById('grade').innerHTML = d.pecas.map(p => `
+      <article class="peca">
+        ${p.foto ? `<img src="${p.foto}" alt="">` : ''}
+        <div><p><strong>Ref ${p.referencia}</strong></p><p>${p.nome}</p><p><b>${p.preco}</b></p></div>
+      </article>`).join('');
+  });
+</script>
+<script src="/static/ca-widget.js"></script>
+</body>
+</html>
