@@ -37,7 +37,10 @@ só `git pull` → rodar → testar.
 | Pasta | Projeto | Como rodar |
 |---|---|---|
 | `projetos/ca-assistente` | Ca — assistente virtual da Carina Mendes Trajes | ver `README.md` da pasta |
+| `projetos/barbearia-projeto` | App da barbearia (Flask) + etapas de segurança OWASP + simulação de ataque + Wazuh | ver `README.md` da pasta |
 | `projetos/laboratorio-ciberseguranca-barbearia.md` | Documentação do laboratório Wazuh/SOC | leitura |
+| `projetos/wazuh-soc-lab.md` / `deteccao-resposta-soc.md` | Lab SOC e detecção/resposta | leitura |
+| `projetos/javis.md` | Assistente Javis (projeto anterior do Luan) | leitura |
 
 ## Regras da parceria
 
