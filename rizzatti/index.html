@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- interactive-widget: no Chrome/Android o teclado encolhe a tela em vez de cobrir o campo -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Rizzatti Vidros — Robozinho (demo)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0b141a;color:#e9edef;margin:0;display:flex;justify-content:center}
+.phone{width:min(430px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;background:#111b21}
+header{background:#202c33;padding:14px 16px;flex:none}
+header b{font-size:18px}
+header small{display:block;color:#8696a0}
+#aviso{background:#7a5b00;color:#fff3cd;font-size:14px;line-height:1.45;padding:12px 16px;flex:none}
+#chat{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;background:#0b141a}
+.msg{max-width:82%;padding:10px 12px;border-radius:10px;margin:8px 0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#202c33}
+.me{background:#005c4b;margin-left:auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{background:#00a884;color:#fff;border:0;border-radius:999px;padding:12px 16px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.note{font-size:12px;color:#8696a0;text-align:center;padding:6px;flex:none}
+.composer{display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:#202c33;flex:none}
+.composer input{flex:1 1 auto;min-width:0;border-radius:999px;border:0;padding:12px 16px;font-size:16px;background:#fff;color:#111;-webkit-appearance:none;appearance:none}
+.composer button{flex:none;width:48px;height:48px;padding:0;font-size:18px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+<header><b>Rizzatti Vidros</b><small>online · demo do robozinho</small></header>
+<!-- Este aviso só some se o JavaScript rodar. Se ele continuar na tela,
+     o arquivo foi aberto na prévia do WhatsApp, que NÃO roda HTML interativo. -->
+<div id="aviso">⚠️ Se os botões e o teclado não responderem, você está na <b>prévia do WhatsApp</b> — ela não roda este arquivo. Baixe/salve o arquivo e abra no <b>Chrome ou Safari</b> (no celular: toque em baixar → abrir com o navegador; no notebook: dois cliques no arquivo).</div>
+<div id="chat"></div>
+<div class="note">Protótipo para teste — nenhuma mensagem é enviada de verdade.</div>
+<div class="composer">
+<input id="i" type="text" placeholder="Digite uma mensagem" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" inputmode="text">
+<button id="send" type="button" aria-label="Enviar">➤</button>
+</div>
+</div>
+<script>
+document.getElementById('aviso').remove();
+const chat=document.getElementById('chat'),input=document.getElementById('i');
+let step='menu',data={};
+function add(t,who){const d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function opts(list){const o=document.createElement('div');o.className='opts';list.forEach(function(pair){const b=document.createElement('button');b.type='button';b.textContent=pair[0];b.addEventListener('click',function(){o.remove();handle(pair[1],pair[0])});o.appendChild(b)});chat.appendChild(o);chat.scrollTop=chat.scrollHeight}
+function menu(){step='menu';add('Olá! 👋 Bem-vindo à Rizzatti Vidros.\nComo posso ajudar?');opts([['1 · Situação da minha obra','1'],['2 · Orçamento','2']])}
+function handle(v,label){add(label||v,'me');
+ if(step==='menu'&&(v==='1'||/obra/i.test(v))){step='obra_nome';add('Olá! Pra eu te ajudar com a situação da obra, qual é o seu nome?');input.focus();return}
+ if(step==='obra_nome'){data.nome=v.trim().split(/\s+/)[0];step='obra_local';add('Prazer em atendê-lo, '+data.nome+'! 😊\nQual é a obra? Me passa o endereço ou uma referência dela.');input.focus();return}
+ if(step==='obra_local'){data.obra=v;step='fim';add('Perfeito, '+data.nome+', anotado! 📋\nObra: '+data.obra+'\n\nO Luciano, dono da Rizzatti, entrará em contato com você em torno de 30 minutos no horário comercial (seg–qui 7:30–18h, sex até 17h).\n\nObrigado pela confiança!');opts([['Voltar ao menu','menu']]);return}
+ if(step==='menu'&&(v==='2'||/orçamento|orcamento/i.test(v))){step='servico';add('Vamos ao orçamento! Qual serviço você precisa?');opts([['Fechamento de sacada','Fechamento de sacada (sistema europeu)'],['Vidro temperado','Vidro temperado (porta/janela/box)'],['Espelho','Espelho'],['Porta de alumínio','Porta de alumínio'],['Manutenção','Manutenção'],['Outro','Outro']]);return}
+ if(step==='servico'){data.servico=v;if(v==='Outro'){step='outro';add('Me conta rapidinho o que você precisa?');input.focus()}else{step='orc_nome';add(v+' — ótima escolha! 👍\nQual é o seu nome?');input.focus()}return}
+ if(step==='outro'){data.servico=v;step='orc_nome';add('Entendido! Qual é o seu nome?');input.focus();return}
+ if(step==='orc_nome'){data.nome=v.trim().split(/\s+/)[0];step='orc_endereco';add('Prazer em atendê-lo, '+data.nome+'! 😊\nQual é o endereço? Me passa cidade, bairro e rua/número, se tiver.');input.focus();return}
+ if(step==='orc_endereco'){data.endereco=v;step='fim';add('Perfeito, '+data.nome+', anotado! 📋\n• Serviço: '+data.servico+'\n• Endereço: '+data.endereco+'\n\nNossa equipe já entrará em contato para maiores informações. Estaremos lhe atendendo em até 30 minutos no horário comercial (seg–qui 7:30–18h, sex até 17h).\n\nObrigado pela confiança!');opts([['Voltar ao menu','menu']]);return}
+ if(v==='menu'){menu();return}
+ add('Escolhe uma opção pra eu te ajudar melhor 👇');opts([['1 · Situação da minha obra','1'],['2 · Orçamento','2']])}
+function enviar(){const v=input.value.trim();if(!v)return;input.value='';handle(v);input.focus()}
+document.getElementById('send').addEventListener('click',enviar);
+input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();enviar()}});
+/* iOS/Android: acompanha a altura visível quando o teclado abre,
+   pra caixa de digitar nunca ficar escondida atrás do teclado. */
+if(window.visualViewport){const phone=document.getElementById('phone');const ajustar=function(){phone.style.height=window.visualViewport.height+'px';chat.scrollTop=chat.scrollHeight};window.visualViewport.addEventListener('resize',ajustar);ajustar()}
+menu();
+</script>
+</body>
+</html>
